@@ -57,6 +57,7 @@ class ProcessResponse(BaseModel):
 
 ALLOWED_AUDIO_TYPES = {
     "audio/webm",
+    "audio/webm;codecs=opus",
     "audio/mpeg",
     "audio/mp3",
     "audio/wav",

@@ -96,33 +96,33 @@ async def get_agent_response(user_message: str) -> str:
     )
 
     # Start MCP Playwright server as a subprocess (headless mode).
-    # The `async with` guarantees the Node.js process is cleaned up after the call.
-    async with MultiServerMCPClient(
+    # Create client and get tools directly.
+    mcp_client = MultiServerMCPClient(
         {
             "playwright": {
                 "command": "npx",
-                "args": ["@playwright/mcp@latest", "--headless"],
+                "args": ["@playwright/mcp@latest", "--headless", "--isolated"],
                 "transport": "stdio",
             }
         }
-    ) as mcp_client:
-        tools = mcp_client.get_tools()
-        logger.info("MCP tools loaded: %s", [t.name for t in tools])
+    )
+    tools = await mcp_client.get_tools()
+    logger.info("MCP tools loaded: %s", [t.name for t in tools])
 
-        agent = create_react_agent(
-            model=llm,
-            tools=tools,
-            prompt=system_prompt,
-        )
+    agent = create_react_agent(
+        model=llm,
+        tools=tools,
+        prompt=system_prompt,
+    )
 
-        result = await agent.ainvoke(
-            {
-                "messages": [
-                    SystemMessage(content=system_prompt),
-                    HumanMessage(content=user_message),
-                ]
-            }
-        )
+    result = await agent.ainvoke(
+        {
+            "messages": [
+                SystemMessage(content=system_prompt),
+                HumanMessage(content=user_message),
+            ]
+        }
+    )
 
     # The last message in the conversation is the final AI answer
     final_message = result["messages"][-1]
