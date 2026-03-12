@@ -1,0 +1,22 @@
+# ── Web framework ──────────────────────────────────────────────────────────
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9          # multipart/form-data (file uploads)
+
+# ── Config ─────────────────────────────────────────────────────────────────
+pydantic-settings>=2.2.0
+
+# ── OpenAI  (Whisper ASR + GPT-4o LLM) ────────────────────────────────────
+openai>=1.30.0
+
+# ── HTTP client (ElevenLabs TTS calls) ────────────────────────────────────
+httpx>=0.27.0
+
+# ── LangChain + LangGraph ──────────────────────────────────────────────────
+langchain>=0.2.0
+langchain-core>=0.2.0
+langchain-openai>=0.1.0
+langgraph>=0.1.0
+
+# ── MCP Playwright adapter (connects LangChain to the MCP server) ──────────
+langchain-mcp-adapters>=0.1.0

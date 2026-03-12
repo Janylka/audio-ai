@@ -1,0 +1,21 @@
+# PDF docs (not needed in repo)
+*.pdf
+
+# Claude Code memory (local only)
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Secrets
+.env
+*.key
+
+# IDE
+.idea/
+.vscode/
+.DS_Store
